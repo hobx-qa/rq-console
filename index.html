@@ -13,28 +13,33 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="لوحة رفيقك">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 :root{
   --bg:#f7f2ea;--surface:#fffdf9;--line:#e6dccd;--fg:#2a1a1c;--muted:#7a6a62;
   --maroon:#7a1f2b;--maroon-soft:#f3e3e2;--gold:#b98a2e;--gold-soft:#f5ead2;
   --ok:#2f7a4f;--ok-soft:#e2f1e7;--warn:#a86a10;--warn-soft:#f8ebd3;--bad:#a3322f;--bad-soft:#f6e0de;
-  --display:"El Messiri","Tajawal",Tahoma,sans-serif;
-  --body:"Tajawal",Tahoma,"Segoe UI",sans-serif;color-scheme:light}
+  --display:"Alexandria",Tahoma,sans-serif;
+  --body:"Alexandria",Tahoma,"Segoe UI",sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{
   --bg:#1a1214;--surface:#241a1c;--line:#3a2c2e;--fg:#f3eae4;--muted:#b3a39b;
   --maroon:#e0838c;--maroon-soft:#3b2226;--gold:#e0b95e;--gold-soft:#3a2f1c;
   --ok:#7fcf9c;--ok-soft:#1f3328;--warn:#e7b35e;--warn-soft:#3a2d18;--bad:#ee8f88;--bad-soft:#3d2221;color-scheme:dark}}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.65;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 [hidden]{display:none!important}
 .wrap{max-width:980px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#7a1f2b;color:#fff;border-radius:16px;padding:12px 16px}
+header h1{color:#fff!important;font-size:22px!important;font-weight:600}
+header .brand p{color:#e8c98b!important}
+header .actions button{background:rgba(255,255,255,.12);color:#fff;border:0;min-height:40px;padding:8px 12px;display:inline-flex;align-items:center;gap:6px}
+header .actions button .ti{font-size:19px}
 h1{font-family:var(--display);font-size:28px;margin:0;color:var(--maroon);line-height:1.2}
 .brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
 button,input,select,textarea{font-family:inherit;font-size:16px}
-button{font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:9px 14px;cursor:pointer;min-height:42px}
+button{font-weight:500;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:9px 14px;cursor:pointer;min-height:42px}
 button:hover{border-color:var(--gold)}
 button:disabled{opacity:.55;cursor:default}
 button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -57,7 +62,7 @@ input.code{font-size:24px;letter-spacing:.4em;text-align:center;direction:ltr;fo
 @media (max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
 .stat .k{font-size:12.5px;color:var(--muted)}
-.stat .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.stat .v{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.3}
 .stat .v small{font-size:13px;font-weight:500;color:var(--muted)}
 .stat.gold{background:var(--gold-soft);border-color:transparent}
 .stat.gold .v{color:var(--gold)}
@@ -67,7 +72,7 @@ section .sub{margin:0 0 12px;color:var(--muted);font-size:13.5px}
 .list{display:flex;flex-direction:column;gap:10px}
 .item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .item .info{min-width:0;flex:1 1 220px}
-.item .name{font-weight:700;font-size:16px}
+.item .name{font-weight:600;font-size:16px}
 .item .meta{color:var(--muted);font-size:13px}
 .pdet{margin-top:6px}.pdet summary{cursor:pointer;color:var(--maroon);font-size:13px;font-weight:700;padding:4px 0}.pdet .meta{margin-top:6px;line-height:1.8}
 .checks{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
@@ -141,16 +146,39 @@ td.num{font-variant-numeric:tabular-nums}
 .switch[aria-checked="true"]{background:var(--ok)}.switch[aria-checked="true"]::after{right:25px}
 .toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:calc(100% - 32px);z-index:5}
 @media (prefers-reduced-motion:reduce){.switch::after{transition:none}}
-.tabs{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:5px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;border-radius:12px;padding:8px 2px;font:inherit;font-size:18px;color:var(--muted);cursor:pointer;min-width:0}
-.tabs button span{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.tabs button[aria-selected="true"]{background:var(--gold-soft);color:var(--fg)}
-.tabs i{position:absolute;top:3px;left:calc(50% - 26px);font-style:normal;font-size:11px;font-weight:800;background:var(--bad);color:#fff;border-radius:99px;min-width:18px;padding:0 5px;line-height:18px}
-.tabs i:empty{display:none}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:transparent;border-radius:12px;padding:6px 2px;font:inherit;color:var(--muted);cursor:pointer;min-width:0;min-height:52px}
+.tabs button .ti{font-size:23px;line-height:1}
+.tabs button span{font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tabs button[aria-selected="true"]{color:var(--maroon)}
+.tabs button[aria-selected="true"] span{font-weight:600}
+.tabs b{position:absolute;top:2px;left:calc(50% - 24px);font-size:10.5px;font-weight:600;background:var(--bad);color:#fff;border-radius:99px;min-width:18px;padding:0 5px;line-height:18px}
+.tabs b:empty{display:none}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 #vDash[data-cur] [data-tab]{display:none}
-#vDash[data-cur="home"] [data-tab="home"],#vDash[data-cur="ph"] [data-tab="ph"],#vDash[data-cur="bk"] [data-tab="bk"],#vDash[data-cur="cl"] [data-tab="cl"],#vDash[data-cur="set"] [data-tab="set"]{display:block}
+#vDash[data-cur="home"] [data-tab="home"],#vDash[data-cur="rp"] [data-tab="rp"],#vDash[data-cur="ph"] [data-tab="ph"],#vDash[data-cur="bk"] [data-tab="bk"],#vDash[data-cur="more"] [data-tab="more"]{display:block}
 #vDash[data-cur="home"] .stats[data-tab="home"]{display:grid}
-@media (min-width:700px){.tabs button{flex-direction:row;justify-content:center;gap:6px;font-size:16px}.tabs button span{font-size:14px}.tabs i{position:static}}
+.mode{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin:0 0 10px}
+.mode button{border:0;min-height:38px;padding:6px 18px;background:transparent;display:inline-flex;align-items:center;gap:6px}
+.mode button[aria-pressed="true"]{background:var(--maroon);color:var(--surface)}
+.rp{border-inline-start:4px solid var(--bad);border-radius:14px;border-start-start-radius:4px;border-end-start-radius:4px}
+.rp.done{border-inline-start-color:var(--line);opacity:.85}
+.rp .q{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:14px;margin-top:6px;white-space:pre-wrap;word-break:break-word}
+.chip.w8{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.dec-ph{border-inline-start:4px solid var(--gold);border-radius:14px;border-start-start-radius:4px;border-end-start-radius:4px}
+@media (min-width:900px){
+  body{padding-bottom:0}
+  .toast{bottom:16px!important}
+  .wrap{max-width:1240px}
+  #vDash{display:grid!important;grid-template-columns:230px minmax(0,1fr);column-gap:28px;row-gap:22px;align-items:start}
+  #vDash>*{grid-column:2}
+  #vDash>.tabs{grid-column:1;grid-row:1/span 40;position:sticky;top:16px;bottom:auto;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:16px;padding:8px}
+  .tabs button{flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 14px;min-height:46px}
+  .tabs button span{font-size:15px}
+  .tabs button[aria-selected="true"]{background:var(--maroon-soft)}
+  .tabs b{position:static;margin-inline-start:auto}
+}
 </style>
 </head>
 <body>
@@ -158,8 +186,8 @@ td.num{font-variant-numeric:tabular-nums}
   <header>
     <div class="brand"><h1>رفيقك</h1><p>الإدارة</p></div>
     <div class="actions" id="topActions" hidden>
-      <button id="refresh" type="button">تحديث</button>
-      <button id="logout" type="button">خروج</button>
+      <button id="refresh" type="button" aria-label="تحديث"><i class="ti ti-refresh" aria-hidden="true"></i></button>
+      <button id="logout" type="button"><i class="ti ti-logout" aria-hidden="true"></i>خروج</button>
     </div>
   </header>
 
@@ -217,12 +245,17 @@ td.num{font-variant-numeric:tabular-nums}
   <div id="vDash" hidden style="display:flex;flex-direction:column;gap:22px">
     <div class="viewer-note" id="viewerNote" hidden>وضع المتابعة: تشاهد كل شيء، والقرارات عند المدير.</div>
     <nav class="tabs" id="tabs" role="tablist">
-      <button type="button" data-go="home">🏠<span>الرئيسية</span><i data-b="home"></i></button>
-      <button type="button" data-go="ph">📸<span>المصوّرون</span><i data-b="ph"></i></button>
-      <button type="button" data-go="bk">📅<span>الحجوزات</span><i data-b="bk"></i></button>
-      <button type="button" data-go="cl">👥<span>العملاء</span></button>
-      <button type="button" data-go="set">⚙️<span>الإعدادات</span></button>
+      <button type="button" data-go="home"><i class="ti ti-home" aria-hidden="true"></i><span>الرئيسية</span><b data-b="home"></b></button>
+      <button type="button" data-go="rp"><i class="ti ti-flag" aria-hidden="true"></i><span>البلاغات</span><b data-b="rp"></b></button>
+      <button type="button" data-go="ph"><i class="ti ti-camera" aria-hidden="true"></i><span>المصوّرون</span><b data-b="ph"></b></button>
+      <button type="button" data-go="bk"><i class="ti ti-calendar-event" aria-hidden="true"></i><span>الحجوزات</span><b data-b="bk"></b></button>
+      <button type="button" data-go="more"><i class="ti ti-dots" aria-hidden="true"></i><span>المزيد</span></button>
     </nav>
+    <section data-tab="home">
+      <h2>يحتاج قرارك <span class="count" id="cDecide">0</span></h2>
+      <div class="list" id="decide"></div>
+    </section>
+
     <div class="stats" data-tab="home">
       <div class="stat"><div class="k">مصورون معتمدون</div><div class="v" data-s="photographers_approved">—</div></div>
       <div class="stat"><div class="k">حجوزات هذا الشهر</div><div class="v" data-s="bookings_month">—</div></div>
@@ -231,14 +264,29 @@ td.num{font-variant-numeric:tabular-nums}
     </div>
 
     <section data-tab="home">
-      <h2>يحتاج انتباهك <span class="count" id="cAlerts">0</span></h2>
+      <h2>تنبيهات الحجوزات <span class="count" id="cAlerts">0</span></h2>
       <p class="sub">تُحسب تلقائياً من الحجوزات، وتتحدث اللوحة وحدها كل دقيقة.</p>
       <div class="list" id="alerts"></div>
     </section>
 
+    <section data-tab="rp">
+      <h2>البلاغات <span class="count" id="cReports">0</span></h2>
+      <p class="sub">بلاغات المستخدمين عن مصوّر أو رسالة أو حجز. افتح المحتوى، وتصرّف، ثم اضغط «تم التعامل» أو «تجاهل».</p>
+      <div class="filters" id="rpFilters">
+        <button type="button" data-r="open" aria-pressed="true">جديدة</button>
+        <button type="button" data-r="done" aria-pressed="false">تم التعامل معها</button>
+        <button type="button" data-r="all" aria-pressed="false">الكل</button>
+      </div>
+      <div class="list" id="rpList"></div>
+    </section>
+
     <section data-tab="ph">
       <h2>طلبات المصورين <span class="count" id="cPending">0</span></h2>
-      <p class="sub">لا يظهر أي مصور للعملاء قبل أن تقبله.</p>
+      <div class="mode" id="modeBox" role="group" aria-label="طريقة قبول المصورين">
+        <button type="button" data-mode="auto" aria-pressed="false"><i class="ti ti-bolt" aria-hidden="true"></i>تلقائي</button>
+        <button type="button" data-mode="manual" aria-pressed="false"><i class="ti ti-hand-click" aria-hidden="true"></i>يدوي</button>
+      </div>
+      <p class="sub" id="modeSub">لا يظهر أي مصور للعملاء قبل أن تقبله.</p>
       <div class="list" id="pending"></div>
     </section>
 
@@ -257,7 +305,7 @@ td.num{font-variant-numeric:tabular-nums}
     <section data-tab="ph">
       <h2>صور تنتظر المراجعة <span class="count" id="cMedia">0</span></h2>
       <p class="sub">افتح كل صورة وتأكد أنه لا يوجد فيها رقم جوال أو حساب تواصل. المرفوضة لا تظهر أبداً.</p>
-      <div class="rv-start" id="rvStart" hidden><button class="btn-ok" type="button" id="rvGo">⚡ مراجعة سريعة</button><button type="button" id="rvAll">قبول كل الصور</button></div>
+      <div class="rv-start" id="rvStart" hidden><button class="btn-ok" type="button" id="rvGo"><i class="ti ti-bolt" aria-hidden="true"></i> مراجعة سريعة</button><button type="button" id="rvAll">قبول كل الصور</button></div>
       <div class="grid" id="media"></div>
     </section>
 
@@ -279,7 +327,7 @@ td.num{font-variant-numeric:tabular-nums}
     </section>
 
     <section data-tab="bk">
-      <h2>بطاقات الهدايا 🎁 <span class="count" id="cGifts">0</span></h2>
+      <h2>بطاقات الهدايا <span class="count" id="cGifts">0</span></h2>
       <p class="sub">العميل يطلب بطاقة هدية ويدفع عبر فوران أو كاش. بعد استلام المبلغ اضغط «استلمت الدفع»، فيصله كود الهدية فوراً، ويستخدمه المُهدى إليه عند الحجز.</p>
       <div class="stats" style="margin-bottom:12px">
         <div class="stat"><div class="k">بانتظار الدفع</div><div class="v" data-s="gifts_pending">—</div></div>
@@ -294,7 +342,7 @@ td.num{font-variant-numeric:tabular-nums}
       <div class="list" id="gfList"></div>
     </section>
 
-    <section data-tab="cl">
+    <section data-tab="more">
       <h2>رسائل للمستخدمين</h2>
       <p class="sub">تظهر داخل التطبيق في صفحة «حسابي» مع علامة على الجرس. لا تصل للموقوفين.</p>
       <div class="panel admin-only" id="msgBox">
@@ -313,7 +361,7 @@ td.num{font-variant-numeric:tabular-nums}
       <div class="list" id="msgHist"></div>
     </section>
 
-    <section data-tab="cl">
+    <section data-tab="more">
       <h2>العملاء <span class="count" id="cClients">0</span></h2>
       <p class="sub">أوقف أي عميل يسيء الاستخدام: لا يستطيع الحجز ولا إرسال الرسائل، ويصله إشعار.</p>
       <input class="search" id="clSearch" type="search" placeholder="ابحث بالاسم أو الجوال" style="margin-bottom:10px">
@@ -326,13 +374,13 @@ td.num{font-variant-numeric:tabular-nums}
       <div id="bookings"></div>
     </section>
 
-    <section data-tab="set">
+    <section data-tab="more">
       <h2>يعمل تلقائياً</h2>
       <p class="sub" id="lastRun">كل 15 دقيقة: إلغاء الحجز الذي لم يؤكده المصور خلال 24 ساعة، وإنهاء الحجز بعد المناسبة بيومين، وانتهاء الفترة المجانية، ومنع أرقام الجوال في النصوص.</p>
       <button id="runNow" type="button">شغّل الآن</button>
     </section>
 
-    <section data-tab="set">
+    <section data-tab="more">
       <h2>الإعدادات</h2>
       <div class="settings">
         <div class="row">
@@ -445,16 +493,16 @@ $("logout").onclick = async () => { await sb.auth.signOut(); show("vLogin"); };
 $("refresh").onclick = () => route();
 $("retryAdmin").onclick = () => route();
 
-let gifts = [], gfScope = "open";
+let gifts = [], gfScope = "open", reports = [], rpScope = "open";
 let data = null, media = null, busy = false, photogs = [], phFilter = "all", role = "admin", bks = [], bkScope = "open", clients = [], viewers = [], openBk = {}, msgs = [], recips = [];
 async function loadDash(){
   const r0 = await sb.rpc("panel_role"); role = (r0 && r0.data) || "admin";
   document.body.classList.toggle("viewer", role === "viewer"); $("viewerNote").hidden = role !== "viewer";
   document.querySelector(".brand p").textContent = role === "viewer" ? "متابعة" : "الإدارة";
-  const [o, m, ph, bl, cl, vw, mh, rc, gf] = await Promise.all([sb.rpc("admin_overview"), sb.rpc("admin_media_queue"), sb.rpc("admin_list_photographers"),
+  const [o, m, ph, bl, cl, vw, mh, rc, gf, rp] = await Promise.all([sb.rpc("admin_overview"), sb.rpc("admin_media_queue"), sb.rpc("admin_list_photographers"),
     sb.rpc("admin_list_bookings", { p_scope: "all" }), sb.rpc("admin_list_clients"), role === "admin" ? sb.rpc("admin_list_viewers") : Promise.resolve({ data: [] }),
-    sb.rpc("admin_list_broadcasts"), role === "admin" ? sb.rpc("admin_message_recipients") : Promise.resolve({ data: [] }), sb.rpc("admin_list_gifts", { p_scope: "all" })]);
-  gifts = (gf && gf.data) || [];
+    sb.rpc("admin_list_broadcasts"), role === "admin" ? sb.rpc("admin_message_recipients") : Promise.resolve({ data: [] }), sb.rpc("admin_list_gifts", { p_scope: "all" }), sb.rpc("admin_list_reports")]);
+  gifts = (gf && gf.data) || []; reports = (rp && rp.data) || [];
   photogs = (ph && ph.data) || []; bks = (bl && bl.data) || []; clients = (cl && cl.data) || []; viewers = (vw && vw.data) || []; msgs = (mh && mh.data) || []; recips = (rc && rc.data) || [];
   if (o.error) {
     if (/للمدير فقط/.test(o.error.message)) { const { data: u } = await sb.auth.getUser(); $("myEmail").textContent = u?.user?.email || ""; return show("vNotAdmin"); }
@@ -464,27 +512,69 @@ async function loadDash(){
   render(); show("vDash");
 }
 
-function render(){
-  const s = data.stats;
-  document.querySelectorAll("[data-s]").forEach(el => el.textContent = fmt(s[el.dataset.s]));
-
-  const P = data.pending_photographers; $("cPending").textContent = fmt(P.length);
-  $("pending").innerHTML = P.length ? P.map(p => `
-    <div class="item" data-id="${esc(p.id)}">
+function pendCard(p, cls){
+  const waitImgs = ((media && media.portfolio) || []).filter(i => i.photographer === p.name).length;
+  return `
+    <div class="item ${cls}" data-id="${esc(p.id)}">
       <div class="info">
-        <div class="name">${esc(p.name)} ${p.women ? '<span class="chip w">القسم النسائي</span>' : ""}</div>
+        <div class="name">${cls ? '<i class="ti ti-camera" style="color:var(--gold)" aria-hidden="true"></i> طلب انضمام: ' : ""}${esc(p.name)} ${p.women ? '<span class="chip w">القسم النسائي</span>' : ""}</div>
         <div class="meta">${esc(p.city || "بدون مدينة")} · سجّل ${dateAr(p.created_at)}${p.instagram ? ' · <a href="https://instagram.com/' + encodeURIComponent(String(p.instagram).replace(/^@/,"")) + '" target="_blank" rel="noopener noreferrer" dir="ltr">@' + esc(String(p.instagram).replace(/^@/,"")) + '</a>' : ""}</div>
         <div class="checks">
           <span class="chip ${p.bio_ok ? "y" : "n"}">نبذة</span>
           <span class="chip ${p.portfolio >= 3 ? "y" : "n"}">أعمال ${fmt(p.portfolio)}</span>
           <span class="chip ${p.packages >= 1 ? "y" : "n"}">باقات ${fmt(p.packages)}</span>
+          ${waitImgs ? '<span class="chip w8">' + fmt(waitImgs) + ' صور تنتظر مراجعتك</span>' : ""}
         </div>
       </div>
       <div class="actions">
         <button class="btn-ok" type="button" data-act="approveP">قبول</button>
         <button class="btn-bad" type="button" data-act="askRejectP">رفض</button>
       </div>
-    </div>`).join("") : '<div class="empty">لا توجد طلبات جديدة.</div>';
+    </div>`;
+}
+const RT = { photographer: "مصوّر", message: "رسالة", booking: "حجز" };
+function repCard(r){
+  const done = r.status !== "open";
+  const open = r.photographer_id ? `<button type="button" data-gophoto="${esc(r.photographer_id)}"><i class="ti ti-external-link" aria-hidden="true"></i> افتح المصوّر</button>`
+    : r.booking_id ? `<button type="button" data-goto="${esc(r.booking_id)}"><i class="ti ti-external-link" aria-hidden="true"></i> افتح الحجز</button>` : "";
+  const acts = done
+    ? `<button type="button" data-act="rpReopen">إعادة فتح</button>`
+    : `<button class="btn-main" type="button" data-act="rpDone">تم التعامل</button><button type="button" data-act="rpDismiss">تجاهل</button>`;
+  const st = r.status === "dismissed" ? "تم التجاهل" : r.status === "resolved" ? "تم التعامل" : "";
+  return `<div class="item rp ${done ? "done" : ""}" data-id="${esc(r.id)}">
+    <div class="info">
+      <div class="name"><i class="ti ti-flag" style="color:var(--bad)" aria-hidden="true"></i> بلاغ عن ${RT[r.type] || esc(r.type)}: ${esc(r.label || "غير موجود")}</div>
+      <div class="meta">السبب: ${esc(r.reason)} · من ${esc(r.reporter)} · ${dateAr(r.created_at)}${st ? ' · <b>' + st + '</b>' : ""}</div>
+      ${r.note ? '<div class="q">' + esc(r.note) + '</div>' : ""}
+      ${r.body ? '<div class="q"><b>نص الرسالة:</b> ' + esc(r.body) + '</div>' : ""}
+    </div>
+    <div class="actions">${open}${acts}</div>
+  </div>`;
+}
+function renderReports(){
+  const openR = reports.filter(r => r.status === "open");
+  $("cReports").textContent = fmt(openR.length);
+  const L = reports.filter(r => rpScope === "all" || (rpScope === "open" ? r.status === "open" : r.status !== "open"));
+  $("rpList").innerHTML = L.length ? L.map(repCard).join("") : '<div class="empty">' + (rpScope === "open" ? "لا توجد بلاغات جديدة." : "لا يوجد شيء هنا.") + '</div>';
+  const auto = !!data.settings.auto_approve_photographers;
+  const nImg = ((media && media.portfolio) || []).length + ((media && media.profile) || []).length;
+  const D = openR.map(repCard).concat(auto ? [] : data.pending_photographers.map(p => pendCard(p, "dec-ph")));
+  if (nImg) D.push('<div class="item dec-ph"><div class="info"><div class="name"><i class="ti ti-photo" style="color:var(--gold)" aria-hidden="true"></i> ' + fmt(nImg) + ' صور تنتظر مراجعتك</div><div class="meta">ما تظهر للعملاء، ولا يُقبل المصور تلقائياً، قبل ما تراجعها.</div></div><div class="actions"><button class="btn-main" type="button" data-gotab="ph">راجع الصور</button></div></div>');
+  $("cDecide").textContent = fmt(D.length);
+  $("decide").innerHTML = D.length ? D.join("") : '<div class="alert ok">لا يوجد ما ينتظر قرارك الآن ✓</div>';
+}
+
+function render(){
+  const s = data.stats;
+  document.querySelectorAll("[data-s]").forEach(el => el.textContent = fmt(s[el.dataset.s]));
+
+  const P = data.pending_photographers; $("cPending").textContent = fmt(P.length);
+  const auto = !!data.settings.auto_approve_photographers;
+  document.querySelectorAll("#modeBox [data-mode]").forEach(x => x.setAttribute("aria-pressed", String((x.dataset.mode === "auto") === auto)));
+  $("modeSub").textContent = auto
+    ? "تلقائي: يُقبل المصور وحده عند اكتمال صفحته (صورة، نبذة، " + fmt(data.settings.min_portfolio_for_approval || 3) + " صور أعمال مقبولة، باقة). الطلبات أدناه صفحاتها ناقصة، وتقدر تقبلها يدوياً."
+    : "يدوي: لا يظهر أي مصور للعملاء قبل أن تقبله أنت.";
+  $("pending").innerHTML = P.length ? P.map(p => pendCard(p, "")).join("") : '<div class="empty">لا توجد طلبات جديدة.</div>';
 
   const cards = [];
   for (const p of media.profile || []) {
@@ -514,7 +604,7 @@ function render(){
     B.map(b => `<tr title="${esc(b.reason || "")}"><td>${esc(b.photographer)}</td><td>${esc(b.client || "—")}</td><td>${dateAr(b.event_date)}</td><td class="num">${fmt(b.price)}</td><td class="num">${fmt(b.commission)}</td><td><span class="pill p-${esc(b.status)}">${sN[b.status] || esc(b.status)}</span></td><td>${pN[b.payment] || esc(b.payment)}</td><td data-id="${esc(b.id)}">${(b.status==="confirmed"||b.status==="completed") && b.payment==="unpaid" ? '<span style="display:inline-flex;gap:6px"><button type="button" data-act="deposit" data-m="link">العربون: فوران</button><button type="button" data-act="deposit" data-m="cash">العربون: كاش</button></span>' : (b.status!=="cancelled" && b.payment==="deposit_paid" ? '<span style="display:inline-flex;gap:6px"><button type="button" data-act="fullpay" data-m="link">الباقي: فوران</button><button type="button" data-act="fullpay" data-m="cash">الباقي: كاش</button></span>' : "")}</td></tr>`).join("")
   }</tbody></table></div>` : '<div class="empty">لا توجد حجوزات بعد.</div>';
 
-  renderPhotogs(); renderAlerts(); renderBookings(); renderGifts(); renderClients(); renderViewers(); renderMsgs();
+  renderPhotogs(); renderAlerts(); renderReports(); renderBookings(); renderGifts(); renderClients(); renderViewers(); renderMsgs();
   const st = data.settings;
   $("autoSwitch").setAttribute("aria-checked", String(!!st.auto_approve_photographers));
   $("autoSwitch").closest(".row").querySelector(".l span").textContent = st.auto_approve_photographers ? "يعمل: يُقبل المصور عند اكتمال صفحته." : "مطفأ: كل مصور ينتظر قرارك.";
@@ -763,6 +853,9 @@ document.addEventListener("click", e => {
   if (a === "askRejectP") b.parentElement.innerHTML = '<span style="color:var(--bad);font-size:13px">رفض الطلب؟</span><button class="btn-bad" type="button" data-act="rejectP">نعم، ارفض</button><button type="button" data-act="cancel">تراجع</button>';
   if (a === "rejectP") act(() => sb.rpc("admin_review_photographer", { p_id: id, p_status: "rejected", p_note: "رُفض من الإدارة" }), "تم رفض الطلب");
   if (a === "cancel") render();
+  if (a === "rpDone") act(() => sb.rpc("admin_report_action", { p_id: id, p_status: "resolved" }), "سُجّل البلاغ: تم التعامل");
+  if (a === "rpDismiss") act(() => sb.rpc("admin_report_action", { p_id: id, p_status: "dismissed" }), "تم تجاهل البلاغ");
+  if (a === "rpReopen") act(() => sb.rpc("admin_report_action", { p_id: id, p_status: "open" }), "أُعيد فتح البلاغ");
   if (a === "askSusp") suspForm(box);
   if (a === "chat") { openBk = { [id]: openBk[id] === "chat" ? null : "chat" }; renderBookings(); }
   if (a === "askMove") { openBk = { [id]: "move" }; renderBookings(); }
@@ -804,6 +897,13 @@ document.addEventListener("click", e => {
   if (g && String(g.dataset.goto).indexOf("gift-") === 0) { gfScope = "open"; renderGifts(); const el = document.querySelector('[data-gift][data-id="' + g.dataset.goto.slice(5) + '"]'); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.outline = "2px solid var(--maroon)"; setTimeout(() => el.style.outline = "", 2500); } return; }
   if (g) { bkScope = "all"; openBk = {}; document.querySelectorAll("#bkFilters button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.b === "all"))); renderBookings();
     const el = document.getElementById("bk-" + g.dataset.goto); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.outline = "2px solid var(--maroon)"; setTimeout(() => el.style.outline = "", 2500); } return; }
+  const gp = e.target.closest("[data-gophoto]");
+  if (gp) { phFilter = "all"; document.querySelectorAll("#phFilters button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.f === "all"))); renderPhotogs(); tabGo("ph");
+    const el = document.querySelector('#photogs [data-id="' + gp.dataset.gophoto + '"]'); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.style.outline = "2px solid var(--maroon)"; setTimeout(() => el.style.outline = "", 2500); } return; }
+  const rf = e.target.closest("#rpFilters [data-r]");
+  if (rf) { rpScope = rf.dataset.r; document.querySelectorAll("#rpFilters button").forEach(x => x.setAttribute("aria-pressed", String(x === rf))); renderReports(); return; }
+  const md = e.target.closest("#modeBox [data-mode]");
+  if (md && data && role === "admin") { const next = md.dataset.mode === "auto"; if (next !== !!data.settings.auto_approve_photographers) setAuto(next); return; }
   const bf = e.target.closest("#bkFilters [data-b]");
   if (bf) { bkScope = bf.dataset.b; openBk = {}; document.querySelectorAll("#bkFilters button").forEach(x => x.setAttribute("aria-pressed", String(x === bf))); renderBookings(); return; }
   const f = e.target.closest("#phFilters [data-f]");
@@ -815,17 +915,19 @@ $("addViewer").onclick = () => { const em = $("viewerEmail").value.trim(); if (!
 // تحديث تلقائي كل دقيقة، إلا إذا كانت هناك نافذة مفتوحة للكتابة
 setInterval(() => { if (!data || $("vDash").hidden || document.hidden || Object.values(openBk).some(Boolean) || Object.values(openGf).some(Boolean) || document.querySelector(".susp, .item .panel")) return; loadDash(); }, 60000);
 $("runNow").onclick = () => act(() => sb.rpc("run_automations_admin"), "تم التشغيل");
-$("autoSwitch").onclick = () => { if (!data) return; const next = !data.settings.auto_approve_photographers;
-  act(() => sb.from("app_settings").update({ value: next, updated_at: new Date().toISOString() }).eq("key", "auto_approve_photographers"), next ? "القبول التلقائي يعمل" : "القبول التلقائي متوقف"); };
+function setAuto(next){
+  act(() => sb.from("app_settings").update({ value: next, updated_at: new Date().toISOString() }).eq("key", "auto_approve_photographers"), next ? "القبول صار تلقائياً" : "القبول صار يدوياً"); }
+$("autoSwitch").onclick = () => { if (data) setAuto(!data.settings.auto_approve_photographers); };
 
 route();
 
-function tabGo(t){ const ok=["home","ph","bk","cl","set"]; if(!ok.includes(t)) t="home"; $("vDash").dataset.cur=t;
+function tabGo(t){ if(t==="cl"||t==="set") t="more"; const ok=["home","rp","ph","bk","more"]; if(!ok.includes(t)) t="home"; $("vDash").dataset.cur=t;
   document.querySelectorAll("#tabs [data-go]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.go===t)));
   try{ history.replaceState(null,"","#"+t); }catch(e){} window.scrollTo(0,0); }
-document.addEventListener("click", e => { const b=e.target.closest("#tabs [data-go]"); if(b) tabGo(b.dataset.go); if(e.target.closest("[data-goto]")) tabGo("bk"); }, true);
+document.addEventListener("click", e => { const b=e.target.closest("#tabs [data-go]"); if(b) tabGo(b.dataset.go); if(e.target.closest("[data-goto]")) tabGo("bk"); if(e.target.closest("[data-gotab]")) tabGo(e.target.closest("[data-gotab]").dataset.gotab); }, true);
 function tabBadges(){ const n=id=>{ const el=document.getElementById(id); return el?Number(String(el.textContent).replace(/[^0-9]/g,""))||0:0; };
-  const B={home:n("cAlerts"),ph:n("cPending")+n("cMedia"),bk:0};
+  const auto=!!(data&&data.settings.auto_approve_photographers);
+  const B={home:n("cDecide")+n("cAlerts"),rp:n("cReports"),ph:(auto?0:n("cPending"))+n("cMedia"),bk:0};
   document.querySelectorAll("#tabs [data-b]").forEach(i=>{ const v=B[i.dataset.b], t=v?String(v):""; if(i.textContent!==t) i.textContent=t; }); }
 new MutationObserver(tabBadges).observe(document.getElementById("vDash"),{subtree:true,childList:true,characterData:true});
 tabGo((location.hash||"").slice(1));
