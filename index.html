@@ -252,6 +252,12 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
       <button type="button" data-go="bk"><i class="ti ti-calendar-event" aria-hidden="true"></i><span>الحجوزات</span><b data-b="bk"></b></button>
       <button type="button" data-go="more"><i class="ti ti-dots" aria-hidden="true"></i><span>المزيد</span></button>
     </nav>
+    <section data-tab="home" class="admin-only" id="ringBox">
+      <h2>🔔 رنين الطلبات</h2>
+      <p class="sub" id="ringState">جارٍ الفحص…</p>
+      <div class="actions"><button class="btn-main" type="button" id="ringOn" hidden>فعّل الرنين على هذا الجوال</button><button type="button" id="ringTest" hidden>جرّب الرنين</button></div>
+    </section>
+
     <section data-tab="home">
       <h2>يحتاج قرارك <span class="count" id="cDecide">0</span></h2>
       <div class="list" id="decide"></div>
@@ -408,6 +414,10 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
+<div id="ringNow" hidden role="alertdialog" aria-label="طلب جديد" style="position:fixed;inset:0;z-index:99;background:rgba(61,10,20,.94);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center">
+  <div style="font-size:64px" aria-hidden="true">🔔</div><h2 id="ringT" style="margin:0;color:#fff">طلب جديد</h2><p id="ringB" style="margin:0;font-size:17px;line-height:1.8;max-width:420px"></p>
+  <button type="button" id="ringAck" style="min-height:60px;padding:0 48px;font-size:20px;background:#E9B949;color:#3D0A14;border:0;font-weight:700">وصلني ✓</button>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script>
@@ -516,7 +526,7 @@ async function loadDash(){
     show("vDash"); return toast(arErr(o.error));
   }
   data = o.data; media = m.data || { portfolio: [], profile: [] };
-  render(); show("vDash");
+  render(); show("vDash"); ringSetup(); ringCheck();
 }
 
 function pendCard(p, cls){
@@ -963,6 +973,64 @@ function tabBadges(){ const n=id=>{ const el=document.getElementById(id); return
   document.querySelectorAll("#tabs [data-b]").forEach(i=>{ const v=B[i.dataset.b], t=v?String(v):""; if(i.textContent!==t) i.textContent=t; }); }
 new MutationObserver(tabBadges).observe(document.getElementById("vDash"),{subtree:true,childList:true,characterData:true});
 tabGo((location.hash||"").slice(1));
+
+/* رنين الطلبات: إشعار على الجوال حتى واللوحة مغلقة، وجرس داخل اللوحة وهي مفتوحة */
+const VAPID = "BAEk6RPS7aM6CH9i3YZegv9dUn6COUYID2DrLWxCvTFp7tdZ8yhBvtCMUTN8PWGMaqDkQGff0EbyzOHxGnzygZM";
+const RING_KINDS = /^admin_(booking|lead|transfer|gift|test)(:|$)/;
+const b64u = v => Uint8Array.from(atob((v + "=".repeat((4 - v.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+const pushOk = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+let ringSub = null, ringIds = [], actx = null, bellT = null;
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.t === "stop") ringStop(); if (e.data && e.data.t === "ring") ringCheck(); });
+}
+function ringUi(){
+  const on = !!ringSub && Notification.permission === "granted", ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  $("ringState").textContent = !pushOk ? (ios ? "على الآيفون: أضف اللوحة إلى الشاشة الرئيسية أولاً، ثم افتحها من هناك وفعّل الرنين." : "هذا المتصفح لا يدعم الإشعارات. افتح اللوحة من Chrome.")
+    : on ? "مفعّل على هذا الجهاز ✓ يرن عند كل طلب حتى واللوحة مغلقة، ويتكرر 5 دقائق أو حتى تضغط «وصلني»."
+    : Notification.permission === "denied" ? "الإشعارات ممنوعة لهذا الموقع. اسمح بها من إعدادات Chrome، ثم حدّث الصفحة."
+    : "غير مفعّل على هذا الجهاز. لن تسمع شيئاً عند وصول طلب.";
+  $("ringOn").hidden = !pushOk || on; $("ringTest").hidden = !on;
+}
+async function ringSave(sub){ const j = sub.toJSON(); return sb.rpc("push_register", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_ua: "console " + navigator.userAgent }); }
+async function ringSetup(){
+  if (role !== "admin") return;
+  if (!pushOk) return ringUi();
+  try { const reg = await navigator.serviceWorker.ready; ringSub = await reg.pushManager.getSubscription(); if (ringSub) await ringSave(ringSub); } catch (_) {}
+  ringUi();
+}
+$("ringOn").onclick = async () => {
+  try {
+    if (await Notification.requestPermission() !== "granted") { ringUi(); return toast("لم تسمح بالإشعارات"); }
+    const reg = await navigator.serviceWorker.ready;
+    ringSub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID) });
+    const r = await ringSave(ringSub); if (r && r.error) throw r.error;
+    ringUi(); toast("فُعّل الرنين ✓ اضغط «جرّب الرنين»");
+  } catch (_) { toast("تعذّر تفعيل الرنين. افتح اللوحة من Chrome وحاول مرة أخرى."); }
+};
+$("ringTest").onclick = async () => { const r = await sb.rpc("admin_test_ring"); toast(r.error ? arErr(r.error) : "أغلق اللوحة الآن واقفل الشاشة. سيرن جوالك خلال ثوانٍ"); };
+document.addEventListener("pointerdown", () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); } catch (_) {} });
+function bell(){
+  if (!actx || actx.state !== "running") return;
+  [0, .18, .36, .54, 1.1, 1.28, 1.46, 1.64].forEach((t, i) => { const o = actx.createOscillator(), g = actx.createGain(), at = actx.currentTime + t;
+    o.type = "triangle"; o.frequency.value = i % 2 ? 1175 : 880; g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(.6, at + .02); g.gain.exponentialRampToValueAtTime(.0001, at + .17);
+    o.connect(g).connect(actx.destination); o.start(at); o.stop(at + .18); });
+}
+function ringStart(n){
+  ringIds = n.map(x => x.id); $("ringT").textContent = n[0].title; $("ringB").textContent = n[0].body + (n.length > 1 ? " (+" + (n.length - 1) + " غيره)" : "");
+  $("ringNow").hidden = false; $("ringNow").style.display = "flex";
+  if (!bellT) { const go = () => { bell(); if (navigator.vibrate) navigator.vibrate([600, 200, 600]); }; go(); bellT = setInterval(go, 2600); }
+}
+function ringStop(){ clearInterval(bellT); bellT = null; ringIds = []; $("ringNow").hidden = true; $("ringNow").style.display = "none"; if (navigator.vibrate) navigator.vibrate(0); }
+async function ringCheck(){
+  if (role !== "admin") return;
+  const { data: u } = await sb.auth.getSession(), id = u && u.session && u.session.user.id; if (!id) return;
+  const { data: n } = await sb.from("notifications").select("id,kind,title,body").eq("user_id", id).is("read_at", null).like("kind", "admin_%").gte("created_at", new Date(Date.now() - 864e5).toISOString()).order("created_at", { ascending: false }).limit(10);
+  const L = (n || []).filter(x => RING_KINDS.test(x.kind)); if (L.length) ringStart(L); else ringStop();
+}
+$("ringAck").onclick = async () => { const ids = ringIds.slice(); ringStop(); if (ids.length) await sb.from("notifications").update({ read_at: new Date().toISOString() }).in("id", ids);
+  try { const reg = await navigator.serviceWorker.ready; (await reg.getNotifications()).forEach(x => x.close()); } catch (_) {} tabGo("bk"); };
+ringStop();
 </script>
 </body>
 </html>
